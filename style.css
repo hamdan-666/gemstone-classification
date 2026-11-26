@@ -1,0 +1,711 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* =====================================================
+   VARIABEL (satu sistem warna: hex)
+===================================================== */
+:root {
+  --primary: #16865e;
+  --primary-dark: #116b4a;
+  --bg: #f7faf8;
+  --surface: #ffffff;
+  --surface-light: #f0f7f3;
+  --surface-active: #eaf5ee;
+  --border: #dce9e0;
+  --border-soft: #a3cdb5;
+  --text: #193d2d;
+  --muted: #647c6e;
+  --placeholder: #91a69a;
+  --alert-font-size: 0.95rem;
+
+  /* Ukuran menu navigasi (sidebar) */
+  --nav-font-size: 1.05rem;
+  --nav-icon-size: 1.4rem;
+  --nav-item-height: 3.1rem;
+}
+
+/* =====================================================
+   DASAR
+   Warna teks utama, background, dan font Streamlit diatur
+   lewat .streamlit/config.toml, jadi tidak perlu "text color fix".
+===================================================== */
+.stApp,
+.stApp p,
+.stApp li,
+.stApp label,
+.stApp button,
+.stApp input,
+.stApp textarea {
+  font-family: "DM Sans", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Manrope", sans-serif;
+  color: var(--text);
+}
+
+[data-testid="stHeader"] {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.block-container {
+  padding-top: 2rem;
+  max-width: 1450px;
+}
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p {
+  color: var(--muted);
+}
+
+.stApp a {
+  color: var(--primary);
+}
+
+.stApp input::placeholder,
+.stApp textarea::placeholder {
+  color: var(--placeholder);
+}
+
+hr {
+  border-color: var(--border);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+.hero {
+  padding: 2.1rem 2.2rem;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(22, 134, 94, 0.15),
+      transparent 35%
+    ),
+    linear-gradient(120deg, #ffffff 0%, #f0f8f3 100%);
+  border: 3px solid var(--border);
+  margin-bottom: 1.4rem;
+}
+
+.eyebrow {
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.hero h1 {
+  font-size: 2.3rem;
+  line-height: 1.2;
+  margin: 0.55rem 0;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 780px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* =====================================================
+   KARTU TAHAPAN 
+===================================================== */
+.process-card {
+  box-sizing: border-box;
+  width: 100%;
+  height: 250px;
+  display: grid;
+  grid-template-rows: auto 3.5rem 1fr;
+  align-content: start;
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: 18px;
+  padding: 1.2rem 1.35rem;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.process-card .eyebrow {
+  margin-bottom: 1rem;
+}
+
+.process-card h3 {
+  font-size: 1.3rem;
+  line-height: 1.35;
+  font-weight: 700;
+  margin: 0;
+}
+
+.process-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =====================================================
+   PANEL, METRIK, HASIL
+===================================================== */
+.panel {
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: 18px;
+  padding: 1.2rem 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.metric-card {
+  background: linear-gradient(145deg, #ffffff, #f0f7f3);
+  border: 3px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.metric-value {
+  color: var(--primary);
+  font-family: "Manrope", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.result-name {
+  font-family: "Manrope", sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.result-confidence {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+.result-confidence strong {
+  color: var(--text);
+}
+
+/* Bar keyakinan per kelas */
+.prob-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.4rem 0;
+}
+
+.prob-name {
+  width: 9rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.prob-track {
+  flex: 1;
+  height: 10px;
+  background: var(--surface-light);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.prob-fill {
+  height: 100%;
+  background: #a3d9b1;
+  border-radius: 999px;
+}
+
+.prob-fill.top {
+  background: var(--primary);
+}
+
+.prob-value {
+  width: 3.6rem;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* =====================================================
+   TEKS PENJELASAN, PROFIL, PANDUAN, ALUR
+===================================================== */
+.panel p {
+  color: var(--text);
+  line-height: 1.7;
+  margin: 0 0 0.6rem 0;
+}
+
+.panel p.muted {
+  color: var(--muted);
+}
+
+.panel ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.8;
+}
+
+.panel h3 {
+  margin-top: 0;
+}
+
+/* Baris "label : nilai" */
+.kv {
+  --kv-key-width: 11rem;
+  display: grid;
+  grid-template-columns: var(--kv-key-width) minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: baseline;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin-bottom: 0.45rem;
+  color: var(--text);
+}
+
+.kv-key {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Daftar baris dengan garis pemisah (mis. hasil GridSearch) */
+.kv-rows {
+  margin: 0.2rem 0 0.9rem 0;
+}
+
+.kv-rows .kv {
+  padding: 0.6rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.kv-rows .kv:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.kv-rows .kv-val {
+  font-weight: 600;
+}
+
+/* Grid kartu: semua kartu dalam satu baris otomatis sama tinggi */
+.card-grid {
+  display: grid;
+  gap: 1rem;
+  align-items: stretch;
+  margin-bottom: 1rem;
+}
+
+.card-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card-grid > .panel {
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+}
+
+/* Foto profil: tinggi seragam, dipotong rapi agar tidak melar */
+.profile-img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 0.9rem;
+}
+
+.profile-img-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-light);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .kv {
+    grid-template-columns: 1fr;
+    row-gap: 0.1rem;
+  }
+
+  .profile-card .kv {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+  }
+
+  .card-grid.cols-2,
+  .card-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-card .kv {
+  --kv-key-width: 3.6rem;
+  column-gap: 0.5rem;
+}
+
+.profile-note {
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Panduan foto */
+.tip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.tip-card {
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+}
+
+.tip-title {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
+}
+
+.tip-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Diagram alur */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0 1rem 0;
+}
+
+.flow-step {
+  background: var(--surface-active);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.flow-arrow {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* =====================================================
+   WIDGET STREAMLIT
+===================================================== */
+div.stButton > button {
+  border-radius: 12px;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  min-height: 2.8rem;
+  transition: all 0.2s ease;
+}
+
+div.stButton > button:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(22, 134, 94, 0.18);
+}
+
+[data-testid="stFileUploader"] {
+  background: var(--surface);
+  border: 1px dashed var(--primary);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+  background: var(--surface-light);
+  border: 1px dashed var(--border-soft);
+  border-radius: 12px;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+}
+
+[data-testid="stFileUploaderDropzone"] button:hover {
+  background: var(--primary-dark);
+  color: #ffffff;
+}
+
+[data-testid="stFileUploaderFile"] {
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+[data-testid="stMetric"] {
+  background: var(--surface);
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+[data-testid="stDataFrame"] {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+[data-testid="stAlert"] {
+  background: #eff8f2;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Ukuran font isi kotak st.info dan sejenisnya (ubah lewat --alert-font-size di :root) */
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] li,
+[data-testid="stAlert"] p {
+  font-size: var(--alert-font-size) !important;
+  line-height: 1.6;
+}
+
+[data-testid="stImage"] img {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+/* =====================================================
+   SIDEBAR / NAVBAR
+   Ukuran menu diatur lewat variabel --nav-* di :root
+===================================================== */
+[data-testid="stSidebar"] {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+  padding-top: 1.5rem;
+}
+
+/* Brand */
+.sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.6rem;
+}
+
+.sidebar-logo {
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  background: #e8f4ec;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.sidebar-brand-row > div:last-child {
+  min-width: 0;
+}
+
+.sidebar-brand {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.sidebar-subtitle {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sidebar-section {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--placeholder);
+  margin-bottom: 0.7rem;
+}
+
+/* Navigasi radio */
+[data-testid="stSidebar"] [data-testid="stRadio"] > div {
+  gap: 0.35rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] > label,
+[data-testid="stSidebar"]
+  [data-testid="stRadio"]
+  [data-testid="stWidgetLabel"] {
+  display: none !important;
+}
+
+[data-testid="stSidebar"]
+  [data-testid="stRadio"]
+  label:not([data-testid="stWidgetLabel"]) {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--nav-item-height);
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border-left: 4px solid transparent; /* ruang indikator aktif, mencegah layout bergeser */
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+  background: var(--surface-light);
+}
+
+[data-testid="stSidebar"]
+  [data-testid="stRadio"]
+  label:has(input:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label p {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  font-size: var(--nav-font-size);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+[data-testid="stSidebar"]
+  [data-testid="stRadio"]
+  label
+  [data-testid="stIconMaterial"] {
+  font-size: var(--nav-icon-size) !important;
+  width: auto;
+  height: auto;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+  background: var(--surface-active);
+  border-left-color: var(--primary);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) p {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Sembunyikan lingkaran radio bawaan */
+[data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child {
+  display: none;
+}
+
+/* Status model */
+.sidebar-status {
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.sidebar-status-title {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.sidebar-status-detail {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+
+.sidebar-footer-wrap {
+  margin-top: 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-footer {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* Layar kecil / sidebar sebagai overlay: target sentuh lebih besar */
+@media (max-width: 768px) {
+  :root {
+    --nav-font-size: 1.12rem;
+    --nav-icon-size: 1.5rem;
+    --nav-item-height: 3.4rem;
+  }
+
+  .sidebar-brand-row {
+    margin-bottom: 1.2rem;
+  }
+}
+
+/* Layar pendek (mis. laptop kecil, HP landscape): rapatkan agar menu tidak perlu di-scroll */
+@media (max-height: 700px) {
+  :root {
+    --nav-item-height: 2.7rem;
+  }
+
+  .sidebar-brand-row {
+    margin-bottom: 1rem;
+  }
+
+  .sidebar-status {
+    padding: 0.7rem 0.9rem;
+  }
+}
+
+/* =====================================================
+   RESPONSIF
+===================================================== */
+@media (max-width: 768px) {
+  .process-card {
+    height: auto;
+    min-height: 0;
+  }
+
+  .prob-name {
+    width: 6.5rem;
+  }
+}
